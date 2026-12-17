@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aspire Edit — Creative Video Editing &amp; Motion Design Agency</title>
+    <meta
+      name="description"
+      content="Aspire Edit is a senior video editing and motion design agency led by Md Irfan Raza. 5+ years experience, 100M+ views, 200+ projects across reels, documentaries, YouTube, and AI brand films."
+    />
+    <meta property="og:title" content="Aspire Edit — Creative Video Editing &amp; Motion Design Agency" />
+    <meta
+      property="og:description"
+      content="Engage audiences with stunning edits. Short-form reels, documentary storytelling, motion graphics, and AI-driven video production."
+    />
+    <meta property="og:image" content="https://irfanraza.cv/assets/images/social-preview.jpg" />
+    <link rel="icon" type="image/svg+xml" href="https://irfanraza.cv/assets/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- =====================================================================
+         Header / Navbar
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Primary Navigation">
+          <a href="#top" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <defs>
+                  <linearGradient id="brandGrad" x1="13" y1="3" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4F46E5" />
+                    <stop offset="100%" stop-color="#EC4899" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="5" width="11" height="18" rx="4" transform="rotate(-14 2 5)" fill="#0B1120" />
+                <rect x="13" y="3" width="11" height="18" rx="4" transform="rotate(12 13 3)" fill="url(#brandGrad)" />
+              </svg>
+            </span>
+            <span>Aspire Edit</span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button type="button" id="navShowreelBtn" class="btn btn-outline-pill">Showreel</button>
+            <a href="#contact" class="btn btn-dark-pill">Start a Project</a>
+            <button
+              type="button"
+              id="mobileMenuBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#services">Services</a>
+      <a href="#work">Selected Work</a>
+      <a href="gallery.html">Content Gallery (38)</a>
+      <a href="#clients">Clients &amp; Collaborations</a>
+      <a href="#about">About &amp; Toolkit</a>
+      <a href="#contact">Start a Project</a>
+    </div>
+
+    <!-- =====================================================================
+         Hero Section (BrandLyft Warm Editorial Centerpiece)
+         ===================================================================== -->
+    <main id="top">
+      <section class="hero">
+        <div class="hero-header-stack">
+          <div class="proof-pill">100M+ views across 200+ projects</div>
+
+          <h1 class="hero-title">
+            Engage Audiences<br />
+            <span class="hero-title-accent">with Stunning Edits</span>
+          </h1>
+
+          <div class="hero-subtitle-wrap">
+            <!-- Left ink ticks doodle -->
+            <svg class="doodle-ticks" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M12 30L20 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M21 32L31 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+
+            <p class="hero-subtitle">
+              Boost your brand with high-impact reels, YouTube documentaries, and AI-driven films crafted by
+              <strong>Md Irfan Raza</strong> and the Aspire Edit studio. Ready to turn ideas into retention.
+            </p>
+
+            <!-- Right "Elevate your brand" ink arrow doodle -->
+            <div class="doodle-elevate" aria-hidden="true">
+              <span class="doodle-note">Elevate<br />your brand</span>
+              <svg viewBox="0 0 84 68" fill="none">
+                <path
+                  d="M6 12C34 8 64 20 58 56"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M49 48L58 58L67 48"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Concave Curved Infinite Video Carousel -->
+        <div id="carouselStage" class="carousel-stage" aria-label="Featured video reels carousel">
+          <div id="carouselTrack" class="carousel-track"></div>
+        </div>
+
+        <!-- Bottom Coral CTA with Concentric Dashed Ring & Hand-drawn Note -->
+        <div class="hero-cta-area">
+          <div class="cta-ring-wrap">
+            <a href="#contact" class="btn btn-coral">Get Started</a>
+            <div class="doodle-free" aria-hidden="true">
+              <span class="doodle-note">Free brief</span>
+              <svg width="46" height="30" viewBox="0 0 46 30" fill="none">
+                <path d="M4 6C12 20 26 24 41 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <path
+                  d="M34 15L42 20L36 27"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-quick-links">
+            <span>Hover any reel to preview · Click to watch in HD</span>
+            <span>·</span>
+            <a href="gallery.html">Explore all 38 edits →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Key Metrics Strip
+           =================================================================== -->
+      <section class="stats-strip">
+        <div class="container">
+          <div id="statsGrid" class="stats-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Services Section
+           =================================================================== -->
+      <section id="services" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow-pill">What We Do</span>
+              <h2 class="section-title">Every frame has a purpose.</h2>
+              <p class="section-lead">
+                From the first hook to the final sound detail, every edit should do more than look good — it
+                should make people feel something and stay till the end.
+              </p>
+            </div>
+            <a href="#contact" class="btn btn-dark-pill">Book a Project →</a>
+          </div>
+
+          <div id="servicesGrid" class="services-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Signature Showreel, Editing Breakdown & AI Film
+           =================================================================== -->
+      <section id="work" class="section section-cinema">
+        <div class="container">
+          <div class="section-head centered">
+            <span class="eyebrow-pill">Signature Work · 2026</span>
+            <h2 class="section-title">Showreel, timeline craft &amp; AI cinema.</h2>
+            <p class="section-lead">
+              A fast-moving selection of storytelling, motion design, Premiere Pro timeline breakdowns, and
+              AI-driven brand films.
+            </p>
+          </div>
+
+          <div class="showcase-bento">
+            <!-- Showreel 2026 -->
+            <article class="media-feature-card full-span">
+              <div id="showreelStage" class="media-stage" role="button" tabindex="0" aria-label="Play Showreel 2026">
+                <img
+                  src="https://irfanraza.cv/assets/images/irfan-showreel.webp"
+                  alt="Still from Aspire Edit 2026 Showreel"
+                />
+                <video muted loop playsinline preload="none"></video>
+                <div class="media-stage-scrim">
+                  <span class="media-badge-corner">Showreel · 2026</span>
+                  <span class="play-circle-lg" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="media-body">
+                <div>
+                  <h3>Aspire Edit — Showreel 2026</h3>
+                  <p>
+                    Hover to preview without sound or click to watch the full showreel — motion design, pacing,
+                    and storytelling in one cut.
+                  </p>
+                </div>
+                <button type="button" data-play-btn class="btn btn-coral">Watch Showreel</button>
+              </div>
+            </article>
+
+            <!-- Editing Breakdown -->
+            <article class="media-feature-card">
+              <div
+                id="breakdownStage"
+                class="media-stage"
+                role="button"
+                tabindex="0"
+                aria-label="Play Editing Breakdown"
+              >
+                <img
+                  src="https://irfanraza.cv/assets/images/work-payoff.webp"
+                  alt="Video editing timeline showing the Jharkhand High Court project"
+                />
+                <div class="media-stage-scrim">
+                  <span class="media-badge-corner">Work Payoff · 0:54</span>
+                  <span class="play-circle-lg" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="media-body">
+                <div>
+                  <h3>Rape Case — Editing Breakdown</h3>
+                  <p>
+                    Premiere Pro timeline walkthrough for the Jharkhand High Court editorial story — from raw
+                    pacing to final impact.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dettol AI Ad Film -->
+            <article class="media-feature-card">
+              <div
+                id="aiFilmStage"
+                class="media-stage"
+                role="button"
+                tabindex="0"
+                aria-label="Play Dettol AI Ad Film"
+              >
+                <img
+                  src="https://irfanraza.cv/assets/images/dettol-ai-ad.webp"
+                  alt="Frame from the Dettol AI Ad Film"
+                />
+                <video muted loop playsinline preload="none"></video>
+                <div class="media-stage-scrim">
+                  <span class="media-badge-corner">AI Ad Film · Commercial</span>
+                  <span class="play-circle-lg" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="media-body">
+                <div>
+                  <h3>Dettol — AI Ad Film</h3>
+                  <p>
+                    Concept, brand storytelling, and AI-driven visuals brought together with deliberate editing,
+                    sound, and pace.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Long Format YouTube Showcase
+           =================================================================== -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow-pill">Long Format · YouTube</span>
+              <h2 class="section-title">Paced for the full watch.</h2>
+              <p class="section-lead">
+                Research-driven documentary storytelling and YouTube long-form edits built to hold attention
+                from the first hook to the last frame.
+              </p>
+            </div>
+            <a href="gallery.html" class="btn btn-outline-pill">Open Full Gallery (38) →</a>
+          </div>
+
+          <div class="longform-featured">
+            <div
+              id="featuredLongStage"
+              class="media-stage yt-embed-frame"
+              role="button"
+              tabindex="0"
+              aria-label="Play Featured Long-Form Documentary Edit"
+            >
+              <img
+                src="https://i.ytimg.com/vi/043qBi8qw-Q/hqdefault.jpg"
+                alt="Featured Long-Format Documentary Edit — Aspire Edit"
+              />
+              <div class="media-stage-scrim">
+                <span class="media-badge-corner">Story · Pacing · Retention</span>
+                <span class="play-circle-lg" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div id="longFormGrid" class="yt-grid-4"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Clients & Collaborations (07)
+           =================================================================== -->
+      <section id="clients" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow-pill">Selected Collaborations · 01 / 07</span>
+              <h2 class="section-title">Channels &amp; brands we've built with.</h2>
+              <p class="section-lead">
+                From full-time documentary channels like Keerthi History and Tech Burner to brand campaigns for
+                Layers, Brightso, Infinity Admission, and Dubai-based London International.
+              </p>
+            </div>
+          </div>
+
+          <div id="clientsGrid" class="clients-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           About Founder & Creative Toolkit
+           =================================================================== -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-visual">
+              <div class="about-photo-frame">
+                <img
+                  src="https://irfanraza.cv/assets/images/editor.webp"
+                  alt="Md Irfan Raza at the Aspire Edit workstation"
+                  loading="lazy"
+                />
+              </div>
+              <div class="floating-founder-card">
+                <img
+                  src="https://irfanraza.cv/assets/hero-frames/f144.webp"
+                  alt="Md Irfan Raza portrait"
+                />
+                <div>
+                  <strong>Md Irfan Raza</strong>
+                  <span>Founder · Senior Video Editor &amp; Motion Designer</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow-pill">Behind the Timeline</span>
+              <h2 class="section-title">More than cuts. It's a feeling.</h2>
+              <p class="section-lead">
+                I’m <strong>Md Irfan Raza</strong>, founder of Aspire Edit and a Senior Video Editor with 5+ years
+                of hands-on editing, storytelling, motion graphics, and AI-driven video production. My edits
+                have crossed <strong>100M+ views</strong> across <strong>200+ projects</strong>—including a
+                full-time collaboration with Keerthika Govindhasamy alongside projects for Tech Burner,
+                Infinity Admission, and Dubai-based London International.
+              </p>
+
+              <div id="focusList" class="focus-list"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 64px">
+            <span class="eyebrow-pill">Creative Toolkit</span>
+            <h3 class="section-title" style="font-size: clamp(1.45rem, 2.5vw, 2rem)">
+              Tools behind the timeline.
+            </h3>
+            <div id="toolkitGrid" class="toolkit-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Contact & Project Brief
+           =================================================================== -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <div class="contact-box">
+            <div>
+              <span class="eyebrow-pill">Have Something in Mind?</span>
+              <h2 class="section-title">Let's make it memorable.</h2>
+              <p class="section-lead">
+                Have a story, creator channel, product launch, or brand film in mind? Reach out directly or send
+                a quick project brief below.
+              </p>
+
+              <div class="contact-channels">
+                <a
+                  href="mailto:irfanraza055@gmail.com?subject=Video%20editing%20project%20inquiry"
+                  class="channel-row"
+                >
+                  <span class="channel-icon" aria-hidden="true">✉</span>
+                  <div>
+                    <small>Email</small>
+                    <strong>irfanraza055@gmail.com</strong>
+                  </div>
+                </a>
+
+                <a
+                  href="https://wa.me/917717777075?text=Hi%20Aspire%20Edit%2C%20I%27d%20love%20to%20discuss%20a%20video%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-row"
+                >
+                  <span class="channel-icon" aria-hidden="true">💬</span>
+                  <div>
+                    <small>Call / WhatsApp</small>
+                    <strong>+91 7717777075</strong>
+                  </div>
+                </a>
+
+                <a
+                  href="https://instagram.com/edit_aspire"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-row"
+                >
+                  <span class="channel-icon" aria-hidden="true">◎</span>
+                  <div>
+                    <small>Instagram</small>
+                    <strong>@edit_aspire</strong>
+                  </div>
+                </a>
+
+                <div class="channel-row">
+                  <span class="channel-icon" aria-hidden="true">⌖</span>
+                  <div>
+                    <small>Location</small>
+                    <strong>Bengaluru, India · Open to Remote / Relocation</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="projectBriefForm" class="brief-form">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="briefName">Your Name</label>
+                  <input id="briefName" name="name" type="text" placeholder="e.g. Aarav / Brand Name" required />
+                </div>
+                <div class="field-group">
+                  <label for="briefEmail">Your Email</label>
+                  <input id="briefEmail" name="email" type="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="briefService">Project Type</label>
+                <select id="briefService" name="service">
+                  <option value="Short-form Reels &amp; Shorts">Short-form Reels &amp; Shorts</option>
+                  <option value="Long-form YouTube &amp; Documentary">Long-form YouTube &amp; Documentary</option>
+                  <option value="Motion Graphics &amp; Explainers">Motion Graphics &amp; Explainers</option>
+                  <option value="Brand Film / AI Ad Commercial">Brand Film / AI Ad Commercial</option>
+                  <option value="Monthly Retainer">Monthly Agency Retainer</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="briefDetails">Tell us about your project</label>
+                <textarea
+                  id="briefDetails"
+                  name="details"
+                  rows="4"
+                  placeholder="Share your channel/brand link, number of videos, target style, or deadline..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-coral">Send Brief via Email</button>
+                <button type="button" id="copyBriefBtn" class="btn btn-outline-pill">Copy Brief</button>
+              </div>
+              <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         Footer
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div><strong>ASPIRE EDIT</strong> · Led by Md Irfan Raza · © 2026 Made with purpose.</div>
+          <div class="footer-links">
+            <a href="gallery.html">Content Gallery</a>
+            <a href="https://instagram.com/edit_aspire" target="_blank" rel="noopener noreferrer">@edit_aspire</a>
+            <a href="tel:+917717777075">+91 7717777075</a>
+            <a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         Cinema Video Modal
+         ===================================================================== -->
+    <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div class="modal-head-info">
+            <span id="modalKicker">Showcase</span>
+            <h3 id="modalTitle">Video Title</h3>
+          </div>
+          <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close video modal">×</button>
+        </div>
+        <div id="modalPlayerWrap" class="modal-player-wrap"></div>
+        <div class="modal-foot">
+          <span id="modalDesc">Edited by Md Irfan Raza · Aspire Edit</span>
+          <a
+            id="modalExtLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mini-link-btn"
+            style="display: none"
+            >Watch on YouTube ↗</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
