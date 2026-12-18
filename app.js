@@ -1,7 +1,8 @@
 /**
- * Aspire Edit — Interactive Engine
- * Handles 3D concave video carousel, hover MP4 previews, Cinema Video Modal,
- * dynamic section rendering, gallery filters, and project inquiry actions.
+ * Aspire Edit — Dark Obsidian & Burnt-Orange Studio Engine
+ * Handles: 3D dotted glowing globe canvas, horizontal reel showcase,
+ * hover MP4 previews, Cinema Video Modal, dynamic bento/clients/gallery,
+ * FAQ accordion, and interactive project brief form.
  */
 
 (function () {
@@ -33,7 +34,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Cinema Video Modal (supports direct MP4 and YouTube embeds)
+  // Cinema Video Modal (supports MP4 and YouTube embeds)
   // --------------------------------------------------------------------------
   const modal = {
     root: null,
@@ -124,15 +125,103 @@
   };
 
   // --------------------------------------------------------------------------
-  // BrandLyft-Inspired 3D Concave Infinite Reel Carousel
+  // Animated 3D Dotted Burnt-Orange Global Network Globe (Gcore Signature)
   // --------------------------------------------------------------------------
-  function initHeroCarousel() {
-    const stage = document.getElementById("carouselStage");
+  function initDottedGlobe() {
+    const canvas = document.getElementById("globeCanvas");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    const size = 330;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    ctx.scale(dpr, dpr);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = 128;
+
+    // Generate Fibonacci sphere dots
+    const points = [];
+    const total = 460;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < total; i++) {
+      const y = 1 - (i / (total - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+      points.push({
+        x: Math.cos(theta) * r,
+        y,
+        z: Math.sin(theta) * r,
+        hot: i % 19 === 0,
+      });
+    }
+
+    let angle = 0;
+    function draw() {
+      ctx.clearRect(0, 0, size, size);
+
+      // Atmospheric amber-orange outer glow
+      const halo = ctx.createRadialGradient(cx, cy, radius * 0.45, cx, cy, radius * 1.24);
+      halo.addColorStop(0, "rgba(255, 85, 0, 0.22)");
+      halo.addColorStop(0.65, "rgba(255, 115, 36, 0.08)");
+      halo.addColorStop(1, "rgba(255, 85, 0, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle globe rim
+      ctx.strokeStyle = "rgba(255, 115, 36, 0.24)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const tilt = 0.26;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const rx = p.x * cosA - p.z * sinA;
+        const rz = p.x * sinA + p.z * cosA;
+        const ry = p.y * cosT - rz * sinT;
+        const fz = p.y * sinT + rz * cosT;
+
+        if (fz < -0.15) continue;
+
+        const depth = (fz + 1) / 2;
+        const sx = cx + rx * radius;
+        const sy = cy + ry * radius;
+        const dotSize = p.hot ? 2.4 * depth + 1.1 : 1.35 * depth + 0.5;
+
+        ctx.fillStyle = p.hot
+          ? `rgba(255, 120, 40, ${0.45 + depth * 0.55})`
+          : `rgba(255, 185, 130, ${0.14 + depth * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, dotSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      angle += 0.0055;
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  }
+
+  // --------------------------------------------------------------------------
+  // Horizontal Infinite Reels Strip (7 Real Reels + Hover MP4 + Modal)
+  // --------------------------------------------------------------------------
+  function initHeroReels() {
     const track = document.getElementById("carouselTrack");
-    if (!stage || !track) return;
+    if (!track) return;
 
     const reels = DATA.heroReels;
-    // Repeat 3x for seamless infinite horizontal scrolling
     const repeated = [...reels, ...reels, ...reels];
 
     repeated.forEach((reel) => {
@@ -160,9 +249,7 @@
       const vid = card.querySelector("video");
       card.addEventListener("mouseenter", () => {
         isPaused = true;
-        if (!vid.src && reel.previewMp4) {
-          vid.src = reel.previewMp4;
-        }
+        if (!vid.src && reel.previewMp4) vid.src = reel.previewMp4;
         vid.play().then(() => card.classList.add("is-previewing")).catch(() => {});
       });
 
@@ -190,38 +277,13 @@
     let offset = 0;
     let isPaused = false;
     let lastTime = performance.now();
-    const speedPxPerSec = 42;
+    const speedPxPerSec = 40;
 
-    // Measure single set width dynamically
     function getSetWidth() {
       const first = cards[0];
       const nth = cards[reels.length];
-      if (!first || !nth) return 1680;
+      if (!first || !nth) return 1540;
       return nth.offsetLeft - first.offsetLeft;
-    }
-
-    function applyCurve() {
-      const stageRect = stage.getBoundingClientRect();
-      const stageCenter = stageRect.left + stageRect.width / 2;
-      const halfSpan = Math.max(stageRect.width * 0.52, 320);
-
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i];
-        const rect = card.getBoundingClientRect();
-        // Skip far off-screen cards for performance
-        if (rect.right < -260 || rect.left > window.innerWidth + 260) continue;
-
-        const cardCenter = rect.left + rect.width / 2;
-        const norm = Math.max(-1.25, Math.min(1.25, (cardCenter - stageCenter) / halfSpan));
-        const absNorm = Math.abs(norm);
-
-        // Concave cylindrical arc: outer cards slightly taller and angled inward, center tapers cleanly
-        const scale = 0.88 + Math.min(absNorm, 1) * 0.16;
-        const rotateY = -norm * 16;
-        const translateY = (1 - Math.min(absNorm, 1)) * 4;
-
-        card.style.transform = `perspective(1200px) translateY(${translateY.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      }
     }
 
     function tick(now) {
@@ -231,73 +293,31 @@
       if (!isPaused) {
         const setWidth = getSetWidth();
         offset += speedPxPerSec * dt;
-        if (offset >= setWidth) {
-          offset -= setWidth;
-        }
+        if (offset >= setWidth) offset -= setWidth;
         track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
       }
 
-      applyCurve();
       requestAnimationFrame(tick);
     }
 
-    // Center initial view slightly into the middle set
-    requestAnimationFrame(() => {
-      offset = getSetWidth() * 0.15;
-      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-      applyCurve();
-      requestAnimationFrame(tick);
-    });
+    requestAnimationFrame(tick);
   }
 
   // --------------------------------------------------------------------------
-  // Render Home Page Sections
+  // Bind Showreel, Editing Breakdown, AI Ad Film & Header Showreel
   // --------------------------------------------------------------------------
-  function renderStats() {
-    const el = document.getElementById("statsGrid");
-    if (!el) return;
-    el.innerHTML = DATA.stats
-      .map(
-        (s) => `
-      <div class="stat-item">
-        <div class="stat-value">${s.value}</div>
-        <div class="stat-label">${s.label}</div>
-        <div class="stat-note">${s.note}</div>
-      </div>`
-      )
-      .join("");
-  }
-
-  function renderServices() {
-    const el = document.getElementById("servicesGrid");
-    if (!el) return;
-    el.innerHTML = DATA.services
-      .map(
-        (srv) => `
-      <article class="service-card" data-accent="${srv.accent}">
-        <span class="service-num ${srv.accent}">${srv.num}</span>
-        <h3>${srv.title}</h3>
-        <p>${srv.description}</p>
-        <div class="tag-row">
-          ${srv.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
-        </div>
-      </article>`
-      )
-      .join("");
-  }
-
   function bindSignatureStages() {
     const map = [
-      { id: "showreelStage", item: DATA.signatureWork.showreel, vertical: false },
-      { id: "breakdownStage", item: DATA.signatureWork.breakdown, vertical: false },
-      { id: "aiFilmStage", item: DATA.signatureWork.aiFilm, vertical: false },
+      { id: "showreelStage", item: DATA.signatureWork.showreel },
+      { id: "breakdownStage", item: DATA.signatureWork.breakdown },
+      { id: "aiFilmStage", item: DATA.signatureWork.aiFilm },
     ];
 
-    map.forEach(({ id, item, vertical }) => {
+    map.forEach(({ id, item }) => {
       const stage = document.getElementById(id);
       if (!stage) return;
       const vid = stage.querySelector("video");
-      const btn = stage.closest(".media-feature-card")?.querySelector("[data-play-btn]");
+      const btn = stage.closest("section, article")?.querySelector(`[data-play-for="${id}"]`);
 
       const triggerPlay = () => {
         modal.openMp4({
@@ -306,7 +326,6 @@
           src: item.videoMp4,
           poster: item.thumb,
           description: item.description,
-          vertical,
         });
       };
 
@@ -325,9 +344,10 @@
       }
     });
 
-    const navShowreelBtn = document.getElementById("navShowreelBtn");
-    if (navShowreelBtn) {
-      navShowreelBtn.addEventListener("click", () => {
+    ["navShowreelBtn", "heroShowreelBtn"].forEach((btnId) => {
+      const el = document.getElementById(btnId);
+      if (!el) return;
+      el.addEventListener("click", () => {
         const s = DATA.signatureWork.showreel;
         modal.openMp4({
           kicker: s.category,
@@ -337,55 +357,12 @@
           description: s.description,
         });
       });
-    }
-  }
-
-  function renderSelectedLongForm() {
-    const featuredStage = document.getElementById("featuredLongStage");
-    if (featuredStage && DATA.featuredLongForm) {
-      const feat = DATA.featuredLongForm;
-      featuredStage.addEventListener("click", () => {
-        modal.openYouTube({
-          kicker: feat.category,
-          title: feat.title,
-          videoId: feat.videoId,
-          url: feat.url,
-          description: "Research-driven storytelling, paced for the full watch — from the first hook to the last frame.",
-        });
-      });
-    }
-
-    const grid = document.getElementById("longFormGrid");
-    if (!grid) return;
-
-    grid.innerHTML = "";
-    DATA.selectedLongForm.forEach((item, idx) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "yt-card";
-      card.innerHTML = `
-        <div class="yt-thumb-box">
-          <img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt="${item.title}" loading="lazy" />
-          <span class="yt-mini-play" aria-hidden="true">${PLAY_SVG}</span>
-        </div>
-        <div class="yt-card-meta">
-          <h4>${item.title}</h4>
-          <span>16:9 · 0${idx + 1}</span>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        modal.openYouTube({
-          kicker: "LONG FORMAT · YOUTUBE",
-          title: item.title,
-          videoId: item.id,
-          url: item.url,
-          description: "Research-driven long-form documentary/narrative edit.",
-        });
-      });
-      grid.appendChild(card);
     });
   }
 
+  // --------------------------------------------------------------------------
+  // Render Clients, Focus Areas, and Selected Long-Form YouTube Edits
+  // --------------------------------------------------------------------------
   function renderClients() {
     const grid = document.getElementById("clientsGrid");
     if (!grid) return;
@@ -457,50 +434,78 @@
     });
   }
 
-  function renderAboutAndToolkit() {
+  function renderFocusAreas() {
     const focusEl = document.getElementById("focusList");
-    if (focusEl) {
-      focusEl.innerHTML = DATA.focusAreas
-        .map(
-          (f) => `
-        <div class="focus-box">
-          <span>${f.num} / FOCUS</span>
-          <h4>${f.title}</h4>
-          <p>${f.desc}</p>
-        </div>`
-        )
-        .join("");
-    }
+    if (!focusEl) return;
+    focusEl.innerHTML = DATA.focusAreas
+      .map(
+        (f) => `
+      <div class="focus-box">
+        <span>${f.num} / FOCUS</span>
+        <h4>${f.title}</h4>
+        <p>${f.desc}</p>
+      </div>`
+      )
+      .join("");
+  }
 
-    const toolClassMap = {
-      Pr: "tool-pr",
-      Ae: "tool-ae",
-      Ps: "tool-ps",
-      Au: "tool-au",
-      "◉": "tool-resolve",
-      F: "tool-frame",
-    };
+  function renderSelectedLongForm() {
+    const grid = document.getElementById("longFormGrid");
+    if (!grid) return;
 
-    const toolkitEl = document.getElementById("toolkitGrid");
-    if (toolkitEl) {
-      toolkitEl.innerHTML = DATA.toolkit
-        .map(
-          (tool) => `
-        <div class="tool-card">
-          <div class="tool-badge ${toolClassMap[tool.code] || ""}">${tool.code}</div>
-          <div class="tool-info">
-            <h4>${tool.name}</h4>
-            <p>${tool.role}</p>
-            <div class="tool-stars" aria-label="5 out of 5 rating">★★★★★</div>
-          </div>
-        </div>`
-        )
-        .join("");
-    }
+    grid.innerHTML = "";
+    DATA.selectedLongForm.forEach((item, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "yt-card";
+      card.innerHTML = `
+        <div class="yt-thumb-box">
+          <img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt="${item.title}" loading="lazy" />
+          <span class="yt-mini-play" aria-hidden="true">${PLAY_SVG}</span>
+        </div>
+        <div class="yt-card-meta">
+          <h4>${item.title}</h4>
+          <span>16:9 · 0${idx + 1}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        modal.openYouTube({
+          kicker: "LONG FORMAT · YOUTUBE",
+          title: item.title,
+          videoId: item.id,
+          url: item.url,
+          description: "Research-driven long-form documentary/narrative edit.",
+        });
+      });
+      grid.appendChild(card);
+    });
   }
 
   // --------------------------------------------------------------------------
-  // Contact Project Brief Form
+  // FAQ Accordion
+  // --------------------------------------------------------------------------
+  function initFaqAccordion() {
+    const items = document.querySelectorAll(".faq-item");
+    items.forEach((item) => {
+      const btn = item.querySelector(".faq-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const wasOpen = item.classList.contains("open");
+        items.forEach((other) => {
+          other.classList.remove("open");
+          const ob = other.querySelector(".faq-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Contact Brief Form
   // --------------------------------------------------------------------------
   function initContactForm() {
     const form = document.getElementById("projectBriefForm");
@@ -515,8 +520,6 @@
       const service = form.service.value;
       const details = form.details.value.trim() || "Looking to collaborate on video editing.";
       return {
-        name,
-        service,
         subject: `Aspire Edit Project Inquiry — ${service} (${name})`,
         body: `Hi Aspire Edit / Irfan,\n\nName: ${name}\nReply Email: ${email}\nFormat / Service: ${service}\n\nProject Details:\n${details}\n\nSent via Aspire Edit website.`,
       };
@@ -525,8 +528,7 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const { subject, body } = buildBriefText();
-      const mailto = `mailto:${DATA.brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
+      window.location.href = `mailto:${DATA.brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       if (feedback) {
         feedback.textContent = "Opening your email app with your project brief pre-filled!";
       }
@@ -627,7 +629,7 @@
         });
       };
       aiStage.addEventListener("click", openAi);
-      const btn = aiStage.closest(".media-feature-card")?.querySelector("[data-play-btn]");
+      const btn = document.querySelector('[data-play-for="galleryAiStage"]');
       if (btn) btn.addEventListener("click", openAi);
       if (vid && ai.previewMp4) {
         aiStage.addEventListener("mouseenter", () => {
@@ -641,7 +643,6 @@
       }
     }
 
-    // Filter tabs
     const tabs = document.querySelectorAll("[data-gallery-filter]");
     const sections = document.querySelectorAll("[data-gallery-section]");
     tabs.forEach((tab) => {
@@ -658,19 +659,16 @@
     });
   }
 
-  // --------------------------------------------------------------------------
-  // Boot
-  // --------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
     modal.init();
     initMobileMenu();
-    initHeroCarousel();
-    renderStats();
-    renderServices();
+    initDottedGlobe();
+    initHeroReels();
     bindSignatureStages();
-    renderSelectedLongForm();
     renderClients();
-    renderAboutAndToolkit();
+    renderFocusAreas();
+    renderSelectedLongForm();
+    initFaqAccordion();
     initContactForm();
     initGalleryPage();
   });
