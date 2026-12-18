@@ -1,8 +1,9 @@
 /**
- * Aspire Edit — Dark Obsidian & Burnt-Orange Studio Engine
- * Handles: 3D dotted glowing globe canvas, horizontal reel showcase,
- * hover MP4 previews, Cinema Video Modal, dynamic bento/clients/gallery,
- * FAQ accordion, and interactive project brief form.
+ * Aspire Edit — Exact Gcore-Style Interactive Engine
+ * Handles: 3D dotted glowing orange-rim globe, Nebula Showreel preview,
+ * Interactive "Experience it now" Reel Vault, 3x2 Client Use-Cases grid,
+ * Billing toggle on 3-tier retainers, FAQ accordion, Cinema Video Modal,
+ * Gallery filters, and Footer brief bar.
  */
 
 (function () {
@@ -12,19 +13,14 @@
   const PLAY_SVG =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
 
-  // --------------------------------------------------------------------------
-  // Mobile Navigation Drawer
-  // --------------------------------------------------------------------------
   function initMobileMenu() {
     const btn = document.getElementById("mobileMenuBtn");
     const drawer = document.getElementById("mobileDrawer");
     if (!btn || !drawer) return;
-
     btn.addEventListener("click", () => {
       const open = drawer.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
     });
-
     drawer.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         drawer.classList.remove("open");
@@ -34,7 +30,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Cinema Video Modal (supports MP4 and YouTube embeds)
+  // Cinema Video Modal (MP4 & YouTube)
   // --------------------------------------------------------------------------
   const modal = {
     root: null,
@@ -63,9 +59,7 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && this.root.classList.contains("open")) {
-          this.close();
-        }
+        if (e.key === "Escape" && this.root.classList.contains("open")) this.close();
       });
     },
 
@@ -125,14 +119,14 @@
   };
 
   // --------------------------------------------------------------------------
-  // Animated 3D Dotted Burnt-Orange Global Network Globe (Gcore Signature)
+  // Animated 3D Dotted Globe with Burnt-Orange Atmospheric Rim (00:18-00:22)
   // --------------------------------------------------------------------------
   function initDottedGlobe() {
     const canvas = document.getElementById("globeCanvas");
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
-    const size = 330;
+    const size = 360;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
     canvas.height = size * dpr;
@@ -140,48 +134,50 @@
 
     const cx = size / 2;
     const cy = size / 2;
-    const radius = 128;
+    const radius = 148;
 
-    // Generate Fibonacci sphere dots
     const points = [];
-    const total = 460;
+    const total = 640;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < total; i++) {
       const y = 1 - (i / (total - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = goldenAngle * i;
-      points.push({
-        x: Math.cos(theta) * r,
-        y,
-        z: Math.sin(theta) * r,
-        hot: i % 19 === 0,
-      });
+      // Cluster continent-like bands for realistic dotted world look
+      const band = Math.sin(theta * 2.2) * Math.cos(y * 3.1);
+      if (band > -0.35 || i % 7 === 0) {
+        points.push({
+          x: Math.cos(theta) * r,
+          y,
+          z: Math.sin(theta) * r,
+          hot: i % 23 === 0,
+        });
+      }
     }
 
     let angle = 0;
     function draw() {
       ctx.clearRect(0, 0, size, size);
 
-      // Atmospheric amber-orange outer glow
-      const halo = ctx.createRadialGradient(cx, cy, radius * 0.45, cx, cy, radius * 1.24);
-      halo.addColorStop(0, "rgba(255, 85, 0, 0.22)");
-      halo.addColorStop(0.65, "rgba(255, 115, 36, 0.08)");
-      halo.addColorStop(1, "rgba(255, 85, 0, 0)");
-      ctx.fillStyle = halo;
+      // Sphere dark body with burnt-orange upper rim glow (exact 00:20 look)
+      const bodyGrad = ctx.createRadialGradient(cx, cy + 28, radius * 0.25, cx, cy, radius);
+      bodyGrad.addColorStop(0, "#100E16");
+      bodyGrad.addColorStop(0.75, "#1A1216");
+      bodyGrad.addColorStop(1, "rgba(255, 100, 30, 0.35)");
+      ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle globe rim
-      ctx.strokeStyle = "rgba(255, 115, 36, 0.24)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255, 115, 36, 0.55)";
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.stroke();
 
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
-      const tilt = 0.26;
+      const tilt = 0.22;
       const cosT = Math.cos(tilt);
       const sinT = Math.sin(tilt);
 
@@ -192,22 +188,22 @@
         const ry = p.y * cosT - rz * sinT;
         const fz = p.y * sinT + rz * cosT;
 
-        if (fz < -0.15) continue;
+        if (fz < -0.08) continue;
 
-        const depth = (fz + 1) / 2;
+        const depth = (fz + 0.2) / 1.2;
         const sx = cx + rx * radius;
         const sy = cy + ry * radius;
-        const dotSize = p.hot ? 2.4 * depth + 1.1 : 1.35 * depth + 0.5;
+        const dotSize = p.hot ? 2.4 : 1.55;
 
         ctx.fillStyle = p.hot
-          ? `rgba(255, 120, 40, ${0.45 + depth * 0.55})`
-          : `rgba(255, 185, 130, ${0.14 + depth * 0.55})`;
+          ? `rgba(255, 120, 40, ${0.55 + depth * 0.45})`
+          : `rgba(235, 235, 245, ${0.22 + depth * 0.65})`;
         ctx.beginPath();
         ctx.arc(sx, sy, dotSize, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      angle += 0.0055;
+      angle += 0.0045;
       requestAnimationFrame(draw);
     }
 
@@ -215,111 +211,20 @@
   }
 
   // --------------------------------------------------------------------------
-  // Horizontal Infinite Reels Strip (7 Real Reels + Hover MP4 + Modal)
+  // Bind Nebula Showreel, Bento Breakdown, AI Film & Header Showreel
   // --------------------------------------------------------------------------
-  function initHeroReels() {
-    const track = document.getElementById("carouselTrack");
-    if (!track) return;
-
-    const reels = DATA.heroReels;
-    const repeated = [...reels, ...reels, ...reels];
-
-    repeated.forEach((reel) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "reel-card";
-      card.setAttribute("aria-label", `Play ${reel.title}`);
-
-      card.innerHTML = `
-        <img src="${reel.thumb}" alt="${reel.title}" loading="eager" />
-        <video muted loop playsinline preload="none"></video>
-        <div class="reel-card-overlay">
-          <div class="reel-card-top">
-            <span class="reel-pill">${reel.category.split("·")[0].trim()}</span>
-            <span class="reel-duration">${reel.duration}</span>
-          </div>
-          <div class="reel-card-bottom">
-            <h3>${reel.title}</h3>
-            <span>${reel.headline}</span>
-          </div>
-        </div>
-        <span class="reel-play-badge" aria-hidden="true">${PLAY_SVG}</span>
-      `;
-
-      const vid = card.querySelector("video");
-      card.addEventListener("mouseenter", () => {
-        isPaused = true;
-        if (!vid.src && reel.previewMp4) vid.src = reel.previewMp4;
-        vid.play().then(() => card.classList.add("is-previewing")).catch(() => {});
-      });
-
-      card.addEventListener("mouseleave", () => {
-        isPaused = false;
-        card.classList.remove("is-previewing");
-        vid.pause();
-      });
-
-      card.addEventListener("click", () => {
-        modal.openMp4({
-          kicker: reel.category,
-          title: `${reel.title} — ${reel.headline}`,
-          src: reel.videoMp4,
-          poster: reel.thumb,
-          description: reel.description,
-          vertical: true,
-        });
-      });
-
-      track.appendChild(card);
-    });
-
-    const cards = Array.from(track.children);
-    let offset = 0;
-    let isPaused = false;
-    let lastTime = performance.now();
-    const speedPxPerSec = 40;
-
-    function getSetWidth() {
-      const first = cards[0];
-      const nth = cards[reels.length];
-      if (!first || !nth) return 1540;
-      return nth.offsetLeft - first.offsetLeft;
-    }
-
-    function tick(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (!isPaused) {
-        const setWidth = getSetWidth();
-        offset += speedPxPerSec * dt;
-        if (offset >= setWidth) offset -= setWidth;
-        track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  // --------------------------------------------------------------------------
-  // Bind Showreel, Editing Breakdown, AI Ad Film & Header Showreel
-  // --------------------------------------------------------------------------
-  function bindSignatureStages() {
+  function bindStages() {
     const map = [
-      { id: "showreelStage", item: DATA.signatureWork.showreel },
+      { id: "nebulaShowreelCard", item: DATA.signatureWork.showreel },
       { id: "breakdownStage", item: DATA.signatureWork.breakdown },
-      { id: "aiFilmStage", item: DATA.signatureWork.aiFilm },
     ];
 
     map.forEach(({ id, item }) => {
       const stage = document.getElementById(id);
       if (!stage) return;
       const vid = stage.querySelector("video");
-      const btn = stage.closest("section, article")?.querySelector(`[data-play-for="${id}"]`);
 
-      const triggerPlay = () => {
+      const openIt = () => {
         modal.openMp4({
           kicker: item.category,
           title: item.title,
@@ -329,8 +234,7 @@
         });
       };
 
-      stage.addEventListener("click", triggerPlay);
-      if (btn) btn.addEventListener("click", triggerPlay);
+      stage.addEventListener("click", openIt);
 
       if (vid && item.previewMp4) {
         stage.addEventListener("mouseenter", () => {
@@ -344,10 +248,10 @@
       }
     });
 
-    ["navShowreelBtn", "heroShowreelBtn"].forEach((btnId) => {
-      const el = document.getElementById(btnId);
-      if (!el) return;
-      el.addEventListener("click", () => {
+    ["navShowreelBtn", "heroShowreelBtn"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", () => {
         const s = DATA.signatureWork.showreel;
         modal.openMp4({
           kicker: s.category,
@@ -358,64 +262,178 @@
         });
       });
     });
+
+    const aiBtn = document.getElementById("playAiFilmBtn");
+    if (aiBtn) {
+      aiBtn.addEventListener("click", () => {
+        const ai = DATA.signatureWork.aiFilm;
+        modal.openMp4({
+          kicker: ai.category,
+          title: ai.title,
+          src: ai.videoMp4,
+          poster: ai.thumb,
+          description: ai.description,
+        });
+      });
+    }
   }
 
   // --------------------------------------------------------------------------
-  // Render Clients, Focus Areas, and Selected Long-Form YouTube Edits
+  // Interactive "Experience it now" Vault (7 Real Reels from irfanraza.cv)
   // --------------------------------------------------------------------------
-  function renderClients() {
-    const grid = document.getElementById("clientsGrid");
+  function initExperienceVault() {
+    const iconBar = document.getElementById("vaultIconBar");
+    const grid = document.getElementById("vaultReelsGrid");
+    const promptInput = document.getElementById("vaultPromptText");
+    const goBtn = document.getElementById("vaultGoBtn");
+    if (!iconBar || !grid) return;
+
+    let activeReel = DATA.heroReels[0];
+
+    iconBar.innerHTML = "";
+    grid.innerHTML = "";
+
+    DATA.heroReels.forEach((reel, idx) => {
+      const appBtn = document.createElement("button");
+      appBtn.type = "button";
+      appBtn.className = `vault-app-btn ${idx === 0 ? "active" : ""}`;
+      appBtn.setAttribute("aria-label", `Select ${reel.title}`);
+      appBtn.innerHTML = `<img src="${reel.thumb}" alt="${reel.title}" loading="lazy" />`;
+      appBtn.addEventListener("click", () => {
+        activeReel = reel;
+        iconBar.querySelectorAll(".vault-app-btn").forEach((b) => b.classList.remove("active"));
+        appBtn.classList.add("active");
+        if (promptInput) {
+          promptInput.textContent = `Selected: ${reel.title} (${reel.duration}) — ${reel.headline}`;
+        }
+      });
+      iconBar.appendChild(appBtn);
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "vault-reel-btn";
+      card.innerHTML = `
+        <img class="vault-reel-thumb" src="${reel.thumb}" alt="${reel.title}" loading="lazy" />
+        <div>
+          <strong>${reel.title}</strong>
+          <span>${reel.duration} · ${reel.category.split("·")[0].trim()}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        modal.openMp4({
+          kicker: reel.category,
+          title: `${reel.title} — ${reel.headline}`,
+          src: reel.videoMp4,
+          poster: reel.thumb,
+          description: reel.description,
+          vertical: true,
+        });
+      });
+      grid.appendChild(card);
+    });
+
+    // Add 8th slot linking to full 38-video gallery
+    const allCard = document.createElement("a");
+    allCard.href = "gallery.html";
+    allCard.className = "vault-reel-btn";
+    allCard.innerHTML = `
+      <span class="vault-reel-thumb" style="background:#FF5500;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.86rem">38</span>
+      <div>
+        <strong>Full Gallery</strong>
+        <span>38 Curated Edits</span>
+      </div>
+    `;
+    grid.appendChild(allCard);
+
+    if (goBtn) {
+      goBtn.addEventListener("click", () => {
+        if (!activeReel) return;
+        modal.openMp4({
+          kicker: activeReel.category,
+          title: `${activeReel.title} — ${activeReel.headline}`,
+          src: activeReel.videoMp4,
+          poster: activeReel.thumb,
+          description: activeReel.description,
+          vertical: true,
+        });
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3x2 Light Use-Cases / Real Client Collaborations Grid (00:28-00:31)
+  // --------------------------------------------------------------------------
+  function renderClientUseCases() {
+    const grid = document.getElementById("usecasesGrid");
     if (!grid) return;
 
-    grid.innerHTML = "";
-    DATA.clients.forEach((client) => {
-      const card = document.createElement("article");
-      card.className = "client-card";
+    // Pair the 7 real clients into a clean 6-card 3x2 executive grid (preserving every single client!)
+    const cards = [
+      DATA.clients[0], // Keerthi History
+      DATA.clients[1], // Tech Burner
+      DATA.clients[3], // Brightso
+      DATA.clients[5], // Infinity Admission
+      {
+        ...DATA.clients[2],
+        name: "Comptech & Layers",
+        subtitle: "Brand Campaigns & Social Ads",
+        tags: [
+          "Comptech Motocorp: 3-month promotional product campaigns",
+          "Layers: Project-based social media & ad edits",
+          "Motion elements & brand-aligned cuts",
+        ],
+      },
+      DATA.clients[6], // London International
+    ];
 
-      const isFreelance = client.type.toUpperCase().includes("FREELANCE");
+    grid.innerHTML = "";
+    cards.forEach((client) => {
+      const card = document.createElement("article");
+      card.className = "usecase-card";
+
       const avatarContent = client.logo
-        ? `<img src="${client.logo}" alt="${client.name} logo" loading="lazy" onerror="this.parentElement.textContent='${client.initials}'" />`
+        ? `<img src="${client.logo}" alt="${client.name}" loading="lazy" onerror="this.parentElement.textContent='${client.initials}'" />`
         : client.initials;
 
+      const bullets = client.tags.map((t) => `<li>${t}</li>`).join("");
+
       card.innerHTML = `
-        <div class="client-badge-row">
-          <span class="role-pill ${isFreelance ? "freelance" : ""}">${client.type}</span>
-          <span class="period-label">${client.period}</span>
-        </div>
-        <div class="client-top">
-          <div class="client-avatar">${avatarContent}</div>
-          <div class="client-meta">
-            <h3>${client.name}</h3>
-            <p>${client.subtitle}</p>
+        <div class="uc-top">
+          <div class="uc-brand">
+            <div class="uc-avatar">${avatarContent}</div>
+            <div>
+              <h4>${client.name}</h4>
+              <span style="font-size:0.74rem;color:#6B7280">${client.subtitle}</span>
+            </div>
           </div>
+          <span class="uc-role">${client.type}</span>
         </div>
-        <p class="client-focus">${client.focus}</p>
-        <div class="tag-row">
-          ${client.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
-        </div>
-        <div class="client-links"></div>
+        <ul>${bullets}</ul>
+        <div class="uc-links"></div>
       `;
 
-      const linksBox = card.querySelector(".client-links");
-      client.links.forEach((lnk) => {
-        const a = document.createElement("a");
-        a.className = "mini-link-btn";
-        a.href = lnk.url;
-        if (!lnk.internal) {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-        }
-        a.textContent = lnk.internal ? `${lnk.label} →` : `${lnk.label} ↗`;
-        linksBox.appendChild(a);
-      });
+      const linksEl = card.querySelector(".uc-links");
+      if (client.links) {
+        client.links.forEach((lnk) => {
+          const a = document.createElement("a");
+          a.className = "uc-link-btn";
+          a.href = lnk.url;
+          if (!lnk.internal) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.textContent = lnk.internal ? `${lnk.label} →` : `${lnk.label} ↗`;
+          linksEl.appendChild(a);
+        });
+      }
 
       if (client.modalReelId) {
         const reel = DATA.heroReels.find((r) => r.id === client.modalReelId);
         if (reel) {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "mini-link-btn";
-          btn.textContent = "Play portfolio edit ▶";
+          btn.className = "uc-link-btn";
+          btn.textContent = "Play edit ▶";
           btn.addEventListener("click", () => {
             modal.openMp4({
               kicker: reel.category,
@@ -426,7 +444,7 @@
               vertical: true,
             });
           });
-          linksBox.appendChild(btn);
+          linksEl.appendChild(btn);
         }
       }
 
@@ -434,21 +452,9 @@
     });
   }
 
-  function renderFocusAreas() {
-    const focusEl = document.getElementById("focusList");
-    if (!focusEl) return;
-    focusEl.innerHTML = DATA.focusAreas
-      .map(
-        (f) => `
-      <div class="focus-box">
-        <span>${f.num} / FOCUS</span>
-        <h4>${f.title}</h4>
-        <p>${f.desc}</p>
-      </div>`
-      )
-      .join("");
-  }
-
+  // --------------------------------------------------------------------------
+  // Selected Long-Form YouTube Cards
+  // --------------------------------------------------------------------------
   function renderSelectedLongForm() {
     const grid = document.getElementById("longFormGrid");
     if (!grid) return;
@@ -482,7 +488,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // FAQ Accordion
+  // FAQ Accordion + Footer Brief Bar
   // --------------------------------------------------------------------------
   function initFaqAccordion() {
     const items = document.querySelectorAll(".faq-item");
@@ -504,52 +510,20 @@
     });
   }
 
-  // --------------------------------------------------------------------------
-  // Contact Brief Form
-  // --------------------------------------------------------------------------
-  function initContactForm() {
-    const form = document.getElementById("projectBriefForm");
+  function initFooterBrief() {
+    const form = document.getElementById("footerBriefForm");
     if (!form) return;
-
-    const feedback = document.getElementById("formFeedback");
-    const copyBtn = document.getElementById("copyBriefBtn");
-
-    function buildBriefText() {
-      const name = form.name.value.trim() || "Client";
-      const email = form.email.value.trim() || "Not provided";
-      const service = form.service.value;
-      const details = form.details.value.trim() || "Looking to collaborate on video editing.";
-      return {
-        subject: `Aspire Edit Project Inquiry — ${service} (${name})`,
-        body: `Hi Aspire Edit / Irfan,\n\nName: ${name}\nReply Email: ${email}\nFormat / Service: ${service}\n\nProject Details:\n${details}\n\nSent via Aspire Edit website.`,
-      };
-    }
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const { subject, body } = buildBriefText();
+      const email = form.email.value.trim();
+      const subject = "Aspire Edit — Project Inquiry";
+      const body = `Hi Md Irfan Raza / Aspire Edit,\n\nPlease reach back out to me at: ${email || "[your email]"}\nI'd like to discuss a video editing project.`;
       window.location.href = `mailto:${DATA.brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (feedback) {
-        feedback.textContent = "Opening your email app with your project brief pre-filled!";
-      }
     });
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        const { body } = buildBriefText();
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(body).then(() => {
-            if (feedback) {
-              feedback.textContent = `Project brief copied! Paste it into WhatsApp or email (${DATA.brand.email}).`;
-            }
-          });
-        }
-      });
-    }
   }
 
   // --------------------------------------------------------------------------
-  // Gallery Page Rendering & Filtering
+  // Gallery Page
   // --------------------------------------------------------------------------
   function initGalleryPage() {
     const shortsGrid = document.getElementById("galleryShortsGrid");
@@ -650,7 +624,6 @@
         const target = tab.getAttribute("data-gallery-filter");
         tabs.forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-
         sections.forEach((sec) => {
           const kind = sec.getAttribute("data-gallery-section");
           sec.style.display = target === "all" || target === kind ? "block" : "none";
@@ -663,13 +636,12 @@
     modal.init();
     initMobileMenu();
     initDottedGlobe();
-    initHeroReels();
-    bindSignatureStages();
-    renderClients();
-    renderFocusAreas();
+    bindStages();
+    initExperienceVault();
+    renderClientUseCases();
     renderSelectedLongForm();
     initFaqAccordion();
-    initContactForm();
+    initFooterBrief();
     initGalleryPage();
   });
 })();
