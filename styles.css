@@ -329,29 +329,26 @@ button {
 /* Signature diagonal amber-orange laser sweep from top-right */
 .hero-beam {
   position: absolute;
-  top: -120px;
-  right: -110px;
-  width: 820px;
-  height: 620px;
-  background: radial-gradient(
-    ellipse 60% 24% at 55% 42%,
-    rgba(255, 118, 40, 0.42) 0%,
-    rgba(255, 85, 0, 0.16) 45%,
-    transparent 76%
-  );
-  transform: rotate(-28deg);
-  filter: blur(14px);
+  top: -150px;
+  right: -80px;
+  width: 960px;
+  height: 680px;
+  background:
+    radial-gradient(ellipse 68% 16% at 54% 44%, rgba(255, 165, 95, 0.58) 0%, rgba(255, 90, 15, 0.32) 38%, transparent 72%),
+    radial-gradient(ellipse 52% 28% at 58% 46%, rgba(255, 85, 0, 0.24) 0%, transparent 76%);
+  transform: rotate(-30deg);
+  filter: blur(12px);
   pointer-events: none;
 }
 
 .hero-bottom-halo {
   position: absolute;
-  bottom: -60px;
+  bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
-  width: 580px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(255, 85, 0, 0.22) 0%, transparent 68%);
+  width: 640px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 85, 0, 0.26) 0%, rgba(255, 120, 40, 0.08) 45%, transparent 70%);
   pointer-events: none;
 }
 
@@ -405,12 +402,12 @@ button {
   flex-wrap: wrap;
 }
 
-/* Open Floating Circuit Diagram (NO outer box — matches 00:05-00:06!) */
+/* Open Floating Compact Hardware Circuit (Matches 00:05-00:06!) */
 .circuit-board {
   position: relative;
   z-index: 2;
-  max-width: 960px;
-  margin: 46px auto 0;
+  max-width: 920px;
+  margin: 48px auto 0;
   display: grid;
   grid-template-columns: 1fr 220px 1fr;
   align-items: center;
@@ -440,73 +437,77 @@ button {
 .circuit-side {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   position: relative;
   z-index: 2;
 }
 
 .circuit-side.left {
   align-items: flex-end;
-  padding-right: 28px;
+  padding-right: 48px;
 }
 
 .circuit-side.right {
   align-items: flex-start;
-  padding-left: 28px;
+  padding-left: 48px;
 }
 
 .circuit-side.left .c-tile:nth-child(2) {
-  margin-right: 54px;
+  margin-right: 76px;
 }
 
 .circuit-side.right .c-tile:nth-child(2) {
-  margin-left: 54px;
+  margin-left: 76px;
 }
 
 .c-tile {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 11px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(18, 18, 22, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  justify-content: center;
+  gap: 5px;
+  width: 74px;
+  height: 74px;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 24, 30, 0.96) 0%, rgba(14, 14, 18, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
 }
 
 .c-tile:hover {
-  border-color: rgba(255, 85, 0, 0.55);
+  border-color: rgba(255, 85, 0, 0.65);
+  box-shadow: 0 14px 34px rgba(255, 85, 0, 0.24);
   transform: translateY(-2px);
 }
 
 .c-tile-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #1B1B22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 85, 0, 0.12);
+  border: 1px solid rgba(255, 85, 0, 0.26);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--orange-bright);
+  font-size: 0.88rem;
   flex-shrink: 0;
 }
 
-.c-tile-text strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  color: #FFFFFF;
+.c-tile-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
 }
 
-.c-tile-text span {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-}
-
-/* Central Glowing Square Chip with Top/Bottom Vertical Pins */
+/* Central Glowing Square Chip with Pins on All 4 Sides */
 .central-chip-col {
   position: relative;
   z-index: 3;
@@ -514,6 +515,27 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.chip-mid-row {
+  display: flex;
+  align-items: center;
+}
+
+.chip-pins-side {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chip-pins-side span {
+  width: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 118, 40, 0.1), rgba(255, 118, 40, 0.78));
+}
+
+.chip-pins-side.right span {
+  background: linear-gradient(90deg, rgba(255, 118, 40, 0.78), rgba(255, 118, 40, 0.1));
 }
 
 .chip-pins {
@@ -826,18 +848,36 @@ button {
   padding: 16px;
 }
 
-/* Horizon Arc Graphic inside Card 1 of Top-2 */
+/* Horizon Arc Graphic inside Card 1 of Top-2 (Matches 00:13) */
 .arc-horizon-graphic {
   width: 100%;
-  height: 160px;
-  background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(255, 85, 0, 0.26) 0%, rgba(255, 140, 50, 0.06) 52%, transparent 78%);
+  height: 170px;
+  position: relative;
+  background: radial-gradient(ellipse 75% 85% at 50% 105%, rgba(255, 95, 20, 0.34) 0%, rgba(255, 140, 50, 0.08) 54%, transparent 78%);
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 18px;
+  overflow: hidden;
+}
+
+.arc-horizon-graphic::before {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 140, 66, 0.52);
+  box-shadow: 0 0 40px rgba(255, 85, 0, 0.3);
+  pointer-events: none;
 }
 
 .arc-metrics {
+  position: relative;
+  z-index: 2;
   display: flex;
   gap: 28px;
   text-align: center;
@@ -1024,15 +1064,21 @@ button {
   align-items: center;
 }
 
-/* Dramatic burnt-orange halo crowning the dotted globe */
+/* Dramatic burnt-orange halo crowning the dotted globe (Matches 00:19-00:21) */
 .globe-halo-bg {
   position: absolute;
-  top: 6px;
-  width: 390px;
-  height: 390px;
+  top: -12px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 110, 30, 0.42) 0%, rgba(255, 85, 0, 0.14) 55%, transparent 72%);
-  filter: blur(18px);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 130, 45, 0.62) 0%,
+    rgba(255, 85, 0, 0.34) 44%,
+    rgba(255, 85, 0, 0.08) 64%,
+    transparent 76%
+  );
+  filter: blur(22px);
   pointer-events: none;
 }
 
@@ -1176,8 +1222,10 @@ button {
 
 .vault-reels-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
   position: relative;
   z-index: 2;
 }
@@ -1186,17 +1234,18 @@ button {
   text-align: left;
   background: #FAFAFC;
   border: 1px solid #E5E7EB;
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 14px;
+  padding: 15px 16px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  gap: 13px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .vault-reel-btn:hover {
   border-color: var(--orange);
-  box-shadow: 0 8px 20px rgba(255, 85, 0, 0.12);
+  box-shadow: 0 10px 24px rgba(255, 85, 0, 0.14);
+  transform: translateY(-2px);
 }
 
 .vault-reel-thumb {
@@ -1384,10 +1433,11 @@ button {
 
 .tier-card.featured {
   background:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 85, 0, 0.34) 0%, transparent 70%),
-    #151210;
-  border-color: rgba(255, 85, 0, 0.65);
-  box-shadow: 0 22px 54px rgba(255, 85, 0, 0.16);
+    radial-gradient(ellipse 95% 48% at 50% 0%, rgba(255, 95, 15, 0.42) 0%, transparent 72%),
+    #161210;
+  border-color: rgba(255, 100, 30, 0.78);
+  box-shadow: 0 26px 64px rgba(255, 85, 0, 0.22);
+  transform: translateY(-8px);
 }
 
 .tier-label {
@@ -1498,27 +1548,29 @@ button {
    ========================================================================== */
 .horizon-cta-section {
   position: relative;
-  padding: 94px 0 118px;
+  padding: 100px 0 132px;
   text-align: center;
-  background: #060608;
+  background: #050507;
   overflow: hidden;
 }
 
 .horizon-glow-arc {
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -115px;
-  height: 220px;
+  left: -12%;
+  right: -12%;
+  bottom: -135px;
+  height: 250px;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 65% 55% at 50% 45%,
+    ellipse 70% 60% at 50% 40%,
     #FFFFFF 0%,
-    #FFB066 28%,
-    #FF5500 58%,
-    transparent 82%
+    #FFD3A1 20%,
+    #FF6B1A 48%,
+    #B82B00 72%,
+    transparent 88%
   );
-  filter: blur(18px);
+  box-shadow: 0 -24px 80px rgba(255, 95, 15, 0.55);
+  filter: blur(12px);
   pointer-events: none;
 }
 

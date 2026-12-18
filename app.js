@@ -309,37 +309,39 @@
       });
       iconBar.appendChild(appBtn);
 
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "vault-reel-btn";
-      card.innerHTML = `
-        <img class="vault-reel-thumb" src="${reel.thumb}" alt="${reel.title}" loading="lazy" />
-        <div>
-          <strong>${reel.title}</strong>
-          <span>${reel.duration} · ${reel.category.split("·")[0].trim()}</span>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        modal.openMp4({
-          kicker: reel.category,
-          title: `${reel.title} — ${reel.headline}`,
-          src: reel.videoMp4,
-          poster: reel.thumb,
-          description: reel.description,
-          vertical: true,
+      if (idx < 3) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "vault-reel-btn";
+        card.innerHTML = `
+          <img class="vault-reel-thumb" src="${reel.thumb}" alt="${reel.title}" loading="lazy" />
+          <div>
+            <strong>${reel.title}</strong>
+            <span>${reel.duration} · ${reel.headline}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          modal.openMp4({
+            kicker: reel.category,
+            title: `${reel.title} — ${reel.headline}`,
+            src: reel.videoMp4,
+            poster: reel.thumb,
+            description: reel.description,
+            vertical: true,
+          });
         });
-      });
-      grid.appendChild(card);
+        grid.appendChild(card);
+      }
     });
 
-    // Add 8th slot linking to full 38-video gallery
+    // 4th card in clean 2x2 Vault grid linking to full 38-video gallery
     const allCard = document.createElement("a");
     allCard.href = "gallery.html";
     allCard.className = "vault-reel-btn";
     allCard.innerHTML = `
       <span class="vault-reel-thumb" style="background:#FF5500;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.86rem">38</span>
       <div>
-        <strong>Full Gallery</strong>
+        <strong>Explore Full Gallery</strong>
         <span>38 Curated Edits</span>
       </div>
     `;
